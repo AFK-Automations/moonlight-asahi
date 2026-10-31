@@ -1,0 +1,14 @@
+Package: moonlight-asahi
+Version: @VERSION@
+Architecture: arm64
+Maintainer: AFK-Automations <263102267+AFK-Automations@users.noreply.github.com>
+Installed-Size: @SIZE@
+Depends: @DEPENDS@
+Section: games
+Priority: optional
+Homepage: https://github.com/AFK-Automations/moonlight-asahi
+Description: Moonlight game streaming client with Apple AVD hardware decode
+ Moonlight (moonlight-qt) built against FFmpeg with the V4L2 request API and
+ Apple AVD fixes, so H.264 and HEVC streams are decoded by the Apple Silicon
+ hardware video decoder on Asahi Linux. Installs to /opt/moonlight-asahi and
+ runs as moonlight-asahi, next to any stock moonlight-qt.

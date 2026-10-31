@@ -1,0 +1,184 @@
+00:00:00 - SDL Info (0): Compiled with SDL 2.32.10
+00:00:00 - SDL Info (0): Running with SDL 2.32.10
+00:00:00 - Qt Info: No translation available for "en_US"
+00:00:00 - SDL Info (0): Detected Wayland
+00:00:00 - Qt Info: Loaded unique ID from settings: "<redacted-uniqueid>"
+00:00:00 - Qt Warning: qrc:/gui/main.qml:13:1: QML ApplicationWindow: ToolTip attached property must be attached to an object deriving from Item
+00:00:00 - Qt Warning: qrc:/gui/main.qml:392:17: QML Shortcut: Shortcut: Only binding to one of multiple key bindings associated with 1. Use 'sequences: [ <key> ]' to bind to all of them.
+00:00:00 - Qt Warning: qrc:/gui/main.qml:328:17: QML Shortcut: Shortcut: Only binding to one of multiple key bindings associated with 6. Use 'sequences: [ <key> ]' to bind to all of them.
+00:00:00 - Qt Info: Found "gamecontrollerdb.txt" at "$HOME/.cache/Moonlight Game Streaming Project/Moonlight/gamecontrollerdb.txt"
+00:00:00 - SDL Info (0): Loaded 436 new gamepad mappings
+
+(moonlight:48967): Gtk-WARNING **: 23:24:16.640: gtk_disable_setlocale() must be called before gtk_init()
+00:00:00 - SDL Info (0): V-sync disabled
+libva info: VA-API version 1.23.0
+libva info: Trying to open /usr/lib/aarch64-linux-gnu/dri/asahi_drv_video.so
+libva info: va_openDriver() returns -1
+00:00:00 - SDL Info (0): Skipping VAAPI fallback driver names on libva 2.20+
+00:00:00 - SDL Error (0): Failed to initialize VAAPI: -1
+00:00:00 - SDL Info (0): 'VAAPI' failed to initialize. It will not be tried again.
+00:00:00 - SDL Warn (0): Vulkan device 'Apple M1 Pro (G13S C0)' does not support VK_KHR_video_decode_h265
+00:00:00 - SDL Warn (0): Vulkan device 'llvmpipe (LLVM 21.1.8, 128 bits)' does not support VK_KHR_video_decode_h265
+00:00:00 - SDL Error (0): No suitable HDR-capable Vulkan devices found!
+00:00:00 - SDL Warn (0): Vulkan device 'Apple M1 Pro (G13S C0)' does not support VK_KHR_video_decode_h265
+00:00:00 - SDL Warn (0): Vulkan device 'llvmpipe (LLVM 21.1.8, 128 bits)' does not support VK_KHR_video_decode_h265
+00:00:00 - SDL Error (0): No suitable Vulkan devices found!
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Vulkan rendering device chosen: Apple M1 Pro (G13S C0)
+00:00:00 - SDL Warn (0): Immediate present mode is not supported by the Vulkan driver. Latency may be higher than normal with V-Sync disabled.
+00:00:00 - SDL Info (0): Using Mailbox present mode with V-Sync disabled
+00:00:00 - SDL Info (0): Using DRM renderer
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] nal_unit_type: 32(VPS), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] nal_unit_type: 33(SPS), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] nal_unit_type: 34(PPS), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] nal_unit_type: 21(CRA_NUT), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] nal_unit_type: 21(CRA_NUT), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] nal_unit_type: 21(CRA_NUT), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] nal_unit_type: 21(CRA_NUT), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Decoding VPS
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Main 10 profile bitstream
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Decoding SPS
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Main 10 profile bitstream
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Decoding VUI
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Decoding PPS
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Format drm_prime chosen by get_format().
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Format drm_prime requires hwaccel hevc_v4l2request initialisation.
+00:00:00 - Qt Info: Found "gamecontrollerdb.txt" at "$HOME/.cache/Moonlight Game Streaming Project/Moonlight/gamecontrollerdb.txt"
+00:00:00 - FFmpeg: [AVHWFramesContext @ 0xffff441169c0] Using V4L2 media driver avd (7.2.12) for S265
+00:00:00 - FFmpeg: [AVHWFramesContext @ 0xffff441169c0] Using CAPTURE buffer format P010 (1280x736)
+00:00:00 - SDL Info (0): Loaded 436 new gamepad mappings
+00:00:00 - FFmpeg: [V4L2RequestContext @ 0xffff4410c9e0] Using slice-relative HEVC slice offsets for avd
+00:00:00 - FFmpeg: [V4L2RequestContext @ 0xffff4410c9e0] frame-based decoder with SLICE_PARAMS=600, ENTRY_POINT_OFFSETS=256 and SCALING_MATRIX=1 controls
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Output frame with POC 0/3.
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Decoded frame with POC 0/3.
+00:00:00 - SDL Warn (0): Test decode failed (testRenderFrame)
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:00 - SDL Info (0): EGLRenderer: EGL doesn't support HDR rendering
+00:00:00 - SDL Info (0): Skipping 'VAAPI' due to prior failure
+00:00:00 - SDL Error (0): Unable to find working decoder for format: 200
+00:00:00 - SDL Error (0): Unable to load FFmpeg decoder
+00:00:00 - SDL Info (0): V-sync disabled
+00:00:00 - Qt Debug: Current Moonlight version: "6.2.0"
+00:00:00 - SDL Warn (0): Vulkan device 'Apple M1 Pro (G13S C0)' does not support VK_KHR_video_decode_av1
+00:00:00 - SDL Warn (0): Vulkan device 'llvmpipe (LLVM 21.1.8, 128 bits)' does not support VK_KHR_video_decode_av1
+00:00:00 - SDL Error (0): No suitable HDR-capable Vulkan devices found!
+00:00:00 - Qt Warning: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+00:00:00 - SDL Warn (0): Vulkan device 'Apple M1 Pro (G13S C0)' does not support VK_KHR_video_decode_av1
+00:00:00 - SDL Warn (0): Vulkan device 'llvmpipe (LLVM 21.1.8, 128 bits)' does not support VK_KHR_video_decode_av1
+00:00:00 - SDL Error (0): No suitable Vulkan devices found!
+00:00:00 - SDL Error (0): Unable to find working decoder for format: 2000
+00:00:00 - SDL Error (0): Unable to load FFmpeg decoder
+00:00:00 - SDL Info (0): V-sync disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - Qt Info: "Tablet" is now online at "<redacted-ip>:47989"
+00:00:00 - Qt Info: "3080TI-WIN11" is now online at "<redacted-ip>:47989"
+00:00:00 - Qt Info: "4070Super" is now online at "<redacted-ip>:47989"
+00:00:00 - SDL Info (0): Vulkan rendering device chosen: Apple M1 Pro (G13S C0)
+00:00:00 - SDL Warn (0): Immediate present mode is not supported by the Vulkan driver. Latency may be higher than normal with V-Sync disabled.
+00:00:00 - SDL Info (0): Using Mailbox present mode with V-Sync disabled
+00:00:00 - SDL Info (0): Using DRM renderer
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] nal_unit_type: 32(VPS), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] nal_unit_type: 33(SPS), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] nal_unit_type: 34(PPS), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] nal_unit_type: 21(CRA_NUT), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] nal_unit_type: 21(CRA_NUT), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] nal_unit_type: 21(CRA_NUT), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] nal_unit_type: 21(CRA_NUT), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Decoding VPS
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Main 10 profile bitstream
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Decoding SPS
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Main 10 profile bitstream
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Decoding VUI
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Decoding PPS
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Format drm_prime chosen by get_format().
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Invalid setup for format drm_prime: missing configuration.
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Format drm_prime not usable, retrying get_format() without it.
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Error parsing NAL unit #3.
+00:00:00 - SDL Warn (0): Test decode failed (avcodec_send_packet): Operation not permitted
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:00 - SDL Info (0): EGLRenderer: EGL doesn't support HDR rendering
+00:00:00 - SDL Error (0): Unable to find working decoder for format: 200
+00:00:00 - SDL Error (0): Unable to load FFmpeg decoder
+00:00:00 - SDL Info (0): V-sync disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - Qt Info: Discovered mDNS host: "3080TI-WIN11.local."
+00:00:00 - Qt Info: Discovered mDNS host: "DESKTOP-K09EIDR.local."
+00:00:00 - Qt Info: Discovered mDNS host: "4070Super.local."
+00:00:00 - SDL Info (0): Vulkan rendering device chosen: Apple M1 Pro (G13S C0)
+00:00:00 - SDL Warn (0): Immediate present mode is not supported by the Vulkan driver. Latency may be higher than normal with V-Sync disabled.
+00:00:00 - SDL Info (0): Using Mailbox present mode with V-Sync disabled
+00:00:00 - SDL Info (0): Using DRM renderer
+00:00:00 - FFmpeg: [libdav1d @ 0xffff4414a740] libdav1d 1.5.3
+00:00:00 - FFmpeg: [libdav1d @ 0xffff4414a740] Using 4 threads, 1 max_frame_delay
+00:00:00 - SDL Info (0): FFmpeg-based video decoder chosen
+00:00:00 - SDL Info (0): V-sync disabled
+libva info: VA-API version 1.23.0
+libva info: Trying to open /usr/lib/aarch64-linux-gnu/dri/asahi_drv_video.so
+libva info: va_openDriver() returns -1
+00:00:00 - SDL Info (0): Skipping VAAPI fallback driver names on libva 2.20+
+00:00:00 - SDL Error (0): Failed to initialize VAAPI: -1
+00:00:00 - SDL Info (0): 'VAAPI' failed to initialize. It will not be tried again.
+00:00:00 - SDL Warn (0): Vulkan device 'Apple M1 Pro (G13S C0)' does not support VK_KHR_video_decode_h265
+00:00:00 - SDL Warn (0): Vulkan device 'llvmpipe (LLVM 21.1.8, 128 bits)' does not support VK_KHR_video_decode_h265
+00:00:00 - SDL Error (0): No suitable Vulkan devices found!
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:00 - SDL Info (0): Color buffer is: R8G8B8A0
+00:00:00 - SDL Info (0): Using DRM renderer
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] nal_unit_type: 32(VPS), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] nal_unit_type: 33(SPS), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] nal_unit_type: 34(PPS), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] nal_unit_type: 21(CRA_NUT), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Decoding VPS
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Main profile bitstream
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Decoding SPS
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Main profile bitstream
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Decoding VUI
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Decoding PPS
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Format drm_prime chosen by get_format().
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Format drm_prime requires hwaccel hevc_v4l2request initialisation.
+00:00:00 - FFmpeg: [AVHWFramesContext @ 0xffff443ecd30] Using V4L2 media driver avd (7.2.12) for S265
+00:00:00 - FFmpeg: [AVHWFramesContext @ 0xffff443ecd30] Using CAPTURE buffer format NV12 (1280x736)
+00:00:00 - FFmpeg: [V4L2RequestContext @ 0xffff4410c470] Using slice-relative HEVC slice offsets for avd
+00:00:00 - FFmpeg: [V4L2RequestContext @ 0xffff4410c470] frame-based decoder with SLICE_PARAMS=600, ENTRY_POINT_OFFSETS=256 and SCALING_MATRIX=1 controls
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Output frame with POC 0/3.
+00:00:00 - FFmpeg: [hevc @ 0xffff4414a740] Decoded frame with POC 0/3.
+00:00:00 - SDL Info (0): FFmpeg-based video decoder chosen
+00:00:00 - Qt Info: Gamepad mappings are up to date
+00:00:00 - Qt Info: Latest supported GFE server: "99.99.99.99"
+00:00:02 - Qt Info: Processing new PC "3080TI-WIN11.local." from mDNS with local address "<redacted-ip>:47989"
+00:00:02 - Qt Info: Processing new PC "DESKTOP-K09EIDR.local." from mDNS with local address "<redacted-ip>:47989"
+00:00:02 - Qt Info: Executing request: "http://<redacted-ip>:47989/serverinfo?uniqueid=<redacted-uniqueid>&uuid=f68f0db704c2436b8b8be693e3d4e5fc"
+00:00:02 - Qt Info: Executing request: "http://<redacted-ip>:47989/serverinfo?uniqueid=<redacted-uniqueid>&uuid=a65f3f683ea2422d93de1527ca507582"
+00:00:02 - Qt Info: Executing request: "http://<redacted-ip>:47989/serverinfo?uniqueid=<redacted-uniqueid>&uuid=52944836db8a4ba68850d1632e7a76cd"
+00:00:02 - Qt Info: Processing new PC "4070Super.local." from mDNS with local address "<redacted-ip>:47989"
+00:00:02 - Qt Info: Executing request: "http://<redacted-ip>:47989/serverinfo?uniqueid=<redacted-uniqueid>&uuid=c6617f2d4bbd43a78632f1ad09f2732e"
+00:00:02 - Qt Info: Executing request: "http://<redacted-ip>:47989/serverinfo?uniqueid=<redacted-uniqueid>&uuid=1be6e2029804458c8dfb10563a1283ca"
+00:00:02 - Qt Info: Executing request: "http://<redacted-ip>:47989/serverinfo?uniqueid=<redacted-uniqueid>&uuid=6992ac7859914b57be15fddd4eb183a2"
+00:00:14 - SDL Info (0): Received signal: 15

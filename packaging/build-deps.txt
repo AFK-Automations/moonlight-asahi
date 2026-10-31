@@ -1,0 +1,9 @@
+# apt build dependencies (Ubuntu Asahi 26.04, arm64)
+build-essential git pkg-config nasm cmake
+libdrm-dev libudev-dev libva-dev libvdpau-dev libdav1d-dev libvulkan-dev
+libopus-dev libssl-dev libsdl2-dev libsdl2-ttf-dev
+libegl1-mesa-dev libgl1-mesa-dev libxkbcommon-dev wayland-protocols libwayland-dev libplacebo-dev
+qt6-base-dev qt6-declarative-dev libqt6svg6-dev qt6-wayland
+qml6-module-qtquick-controls qml6-module-qtquick-templates qml6-module-qtquick-layouts
+qml6-module-qtqml-workerscript qml6-module-qtquick-window qml6-module-qtquick
+linux-libc-dev dpkg-dev

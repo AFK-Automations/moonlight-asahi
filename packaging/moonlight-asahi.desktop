@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Moonlight (Asahi HW decode)
+Comment=Moonlight game streaming with Apple hardware video decode (AVD)
+Exec=moonlight-asahi
+Icon=moonlight-asahi
+Terminal=false
+Type=Application
+Categories=Qt;Game;Network;RemoteAccess;
+Keywords=nvidia;gamestream;stream;sunshine;apollo;remote play;asahi;
