@@ -1,0 +1,7 @@
+build/
+dist/
+*.deb
+*.log
+!docs/evidence/*.log
+src/
+*.bak.*

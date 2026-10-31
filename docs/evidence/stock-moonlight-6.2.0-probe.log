@@ -1,0 +1,471 @@
+00:00:00 - SDL Info (0): Compiled with SDL 2.33.0
+00:00:00 - SDL Info (0): Running with SDL 2.33.0
+00:00:00 - Qt Info: No translation available for "C"
+00:00:00 - SDL Info (0): Detected Wayland
+00:00:00 - Qt Info: Loaded unique ID from settings: "<redacted-uniqueid>"
+00:00:00 - Qt Warning: qrc:/gui/main.qml:13:1: QML ApplicationWindow: ToolTip attached property must be attached to an object deriving from Item
+00:00:00 - Qt Warning: qrc:/gui/main.qml:392:17: QML Shortcut: Shortcut: Only binding to one of multiple key bindings associated with 1. Use 'sequences: [ <key> ]' to bind to all of them.
+00:00:00 - Qt Warning: qrc:/gui/main.qml:328:17: QML Shortcut: Shortcut: Only binding to one of multiple key bindings associated with 6. Use 'sequences: [ <key> ]' to bind to all of them.
+00:00:00 - Qt Info: Found "gamecontrollerdb.txt" at "$HOME/.cache/Moonlight Game Streaming Project/Moonlight/gamecontrollerdb.txt"
+00:00:00 - SDL Info (0): Loaded 435 new gamepad mappings
+00:00:00 - SDL Info (0): V-sync disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:00 - SDL Info (0): EGLRenderer: EGL doesn't support HDR rendering
+00:00:00 - SDL Info (0): Trying DrmRenderer for codec hevc_v4l2m2m due to preferred pixel format: 0xb2
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:00 - SDL Info (0): EGLRenderer: EGL doesn't support HDR rendering
+00:00:00 - SDL Warn (0): No renderer can handle output from decoder: hevc_v4l2m2m
+00:00:00 - SDL Info (0): Trying DrmRenderer for codec hevc_v4l2m2m due to preferred pixel format: 0xb2
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:00 - SDL Info (0): EGLRenderer: EGL doesn't support HDR rendering
+00:00:00 - SDL Warn (0): No renderer can handle output from decoder: hevc_v4l2m2m
+00:00:00 - SDL Error (0): Unable to find working decoder for format: 200
+00:00:00 - SDL Error (0): Unable to load FFmpeg decoder
+00:00:00 - SDL Info (0): V-sync disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:00 - SDL Info (0): EGLRenderer: EGL doesn't support HDR rendering
+00:00:00 - SDL Error (0): Unable to find working decoder for format: 2000
+00:00:00 - SDL Error (0): Unable to load FFmpeg decoder
+00:00:00 - SDL Info (0): V-sync disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:00 - SDL Info (0): EGLRenderer: EGL doesn't support HDR rendering
+00:00:00 - SDL Error (0): Unable to find working decoder for format: 200
+00:00:00 - SDL Error (0): Unable to load FFmpeg decoder
+00:00:00 - SDL Info (0): V-sync disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:00 - SDL Info (0): EGLRenderer: EGL doesn't support HDR rendering
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:00 - SDL Info (0): EGLRenderer: EGL doesn't support HDR rendering
+00:00:00 - SDL Error (0): Unable to find working decoder for format: 2000
+00:00:00 - SDL Error (0): Unable to load FFmpeg decoder
+00:00:00 - SDL Info (0): V-sync disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:00 - SDL Info (0): GPU driver: asahi
+00:00:00 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:00 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:00 - SDL Info (0): Color buffer is: R8G8B8A0
+00:00:00 - SDL Info (0): Using DRM renderer
+00:00:00 - FFmpeg: [hevc @ 0xffff4c114a20] nal_unit_type: 32(VPS), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4c114a20] nal_unit_type: 33(SPS), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4c114a20] nal_unit_type: 34(PPS), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4c114a20] nal_unit_type: 21(CRA_NUT), nuh_layer_id: 0, temporal_id: 0
+00:00:00 - FFmpeg: [hevc @ 0xffff4c114a20] Decoding VPS
+00:00:00 - FFmpeg: [hevc @ 0xffff4c114a20] Main profile bitstream
+00:00:00 - FFmpeg: [hevc @ 0xffff4c114a20] Decoding SPS
+00:00:00 - FFmpeg: [hevc @ 0xffff4c114a20] Main profile bitstream
+00:00:00 - FFmpeg: [hevc @ 0xffff4c114a20] Decoding VUI
+00:00:00 - FFmpeg: [hevc @ 0xffff4c114a20] Decoding PPS
+00:00:00 - FFmpeg: [hevc @ 0xffff4c114a20] Format drm_prime chosen by get_format().
+00:00:00 - FFmpeg: [hevc @ 0xffff4c114a20] Format drm_prime requires hwaccel hevc_v4l2request initialisation.
+00:00:00 - FFmpeg: [AVHWFramesContext @ 0xffff4c52b120] Using V4L2 media driver avd (7.2.12) for S265
+00:00:00 - FFmpeg: [AVHWFramesContext @ 0xffff4c52b120] Using CAPTURE buffer format NV12 (1280x736)
+00:00:00 - FFmpeg: [V4L2RequestContext @ 0xffff4c1a7de0] frame-based decoder with SLICE_PARAMS=600, ENTRY_POINT_OFFSETS=256 and SCALING_MATRIX=1 controls
+00:00:00 - FFmpeg: [hevc @ 0xffff4c114a20] Output frame with POC 0/3.
+00:00:00 - FFmpeg: [hevc @ 0xffff4c114a20] Decoded frame with POC 0/3.
+00:00:00 - Qt Info: Found "gamecontrollerdb.txt" at "$HOME/.cache/Moonlight Game Streaming Project/Moonlight/gamecontrollerdb.txt"
+00:00:00 - SDL Info (0): Loaded 435 new gamepad mappings
+00:00:00 - Qt Debug: Current Moonlight version: "6.2.0"
+00:00:00 - Qt Info: Gamepad mappings are up to date
+00:00:00 - Qt Info: "3080TI-WIN11" is now online at "<redacted-ip>:47989"
+00:00:00 - Qt Info: "Tablet" is now online at "<redacted-ip>:47989"
+00:00:00 - Qt Info: "4070Super" is now online at "<redacted-ip>:47989"
+00:00:00 - Qt Info: Latest supported GFE server: "99.99.99.99"
+00:00:00 - Qt Info: Discovered mDNS host: "3080TI-WIN11.local."
+00:00:00 - Qt Info: Discovered mDNS host: "DESKTOP-K09EIDR.local."
+00:00:00 - Qt Info: Discovered mDNS host: "4070Super.local."
+00:00:02 - FFmpeg: [V4L2RequestContext @ 0xffff4c1a7de0] Failed waiting on CAPTURE buffer 8
+00:00:02 - SDL Warn (0): Test decode failed (avcodec_send_packet): Invalid argument
+00:00:02 - SDL Info (0): Trying DrmRenderer for codec hevc_v4l2m2m due to preferred pixel format: 0xb2
+00:00:02 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:02 - SDL Info (0): GPU driver: asahi
+00:00:02 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:02 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:02 - SDL Info (0): GPU driver: asahi
+00:00:02 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:02 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:02 - SDL Info (0): GPU driver: asahi
+00:00:02 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:02 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:02 - SDL Info (0): Color buffer is: R8G8B8A0
+00:00:02 - SDL Info (0): Using DRM renderer
+00:00:02 - FFmpeg: [hevc_mp4toannexb @ 0xffff4c2972b0] The input looks like it is Annex B already
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] Format drm_prime chosen by get_format().
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] probing device /dev/video1
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] driver 'apple-isp' on card 'FaceTime HD Camera' in splane mode
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] probing device /dev/video0
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] driver 'avd' on card 'avd' in mplane mode
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] Could not find a valid device
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] can't configure decoder
+00:00:02 - SDL Error (0): Unable to open decoder for format: 100
+00:00:02 - SDL Info (0): Trying DrmRenderer for codec hevc_v4l2m2m due to compatible pixel format: 0x17
+00:00:02 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:02 - SDL Info (0): GPU driver: asahi
+00:00:02 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:02 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:02 - SDL Info (0): GPU driver: asahi
+00:00:02 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:02 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:02 - SDL Info (0): GPU driver: asahi
+00:00:02 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:02 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:02 - SDL Info (0): Color buffer is: R8G8B8A0
+00:00:02 - SDL Info (0): Using DRM renderer
+00:00:02 - FFmpeg: [hevc_mp4toannexb @ 0xffff4c2ba0a0] The input looks like it is Annex B already
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] Format nv12 chosen by get_format().
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] probing device /dev/video1
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] driver 'apple-isp' on card 'FaceTime HD Camera' in splane mode
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] probing device /dev/video0
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] driver 'avd' on card 'avd' in mplane mode
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] Could not find a valid device
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] can't configure decoder
+00:00:02 - SDL Error (0): Unable to open decoder for format: 100
+00:00:02 - SDL Info (0): Trying SdlRenderer for codec hevc_v4l2m2m due to compatible pixel format: 0x17
+00:00:02 - SDL Info (0): Using SDL renderer
+00:00:02 - FFmpeg: [hevc_mp4toannexb @ 0xffff4c2bd260] The input looks like it is Annex B already
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] Format nv12 chosen by get_format().
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] probing device /dev/video1
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] driver 'apple-isp' on card 'FaceTime HD Camera' in splane mode
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] probing device /dev/video0
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] driver 'avd' on card 'avd' in mplane mode
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] Could not find a valid device
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] can't configure decoder
+00:00:02 - SDL Error (0): Unable to open decoder for format: 100
+00:00:02 - SDL Warn (0): No renderer can handle output from decoder: hevc_v4l2m2m
+00:00:02 - SDL Info (0): Trying DrmRenderer for codec hevc_v4l2m2m due to preferred pixel format: 0xb2
+00:00:02 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:02 - SDL Info (0): GPU driver: asahi
+00:00:02 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:02 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:02 - SDL Info (0): GPU driver: asahi
+00:00:02 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:02 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:02 - SDL Info (0): GPU driver: asahi
+00:00:02 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:02 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:02 - SDL Info (0): Color buffer is: R8G8B8A0
+00:00:02 - SDL Info (0): Using DRM renderer
+00:00:02 - FFmpeg: [hevc_mp4toannexb @ 0xffff4c2a7800] The input looks like it is Annex B already
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] Format drm_prime chosen by get_format().
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] probing device /dev/video1
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] driver 'apple-isp' on card 'FaceTime HD Camera' in splane mode
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] probing device /dev/video0
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] driver 'avd' on card 'avd' in mplane mode
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] Could not find a valid device
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] can't configure decoder
+00:00:02 - SDL Error (0): Unable to open decoder for format: 100
+00:00:02 - SDL Info (0): Trying DrmRenderer for codec hevc_v4l2m2m due to compatible pixel format: 0x17
+00:00:02 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:02 - SDL Info (0): GPU driver: asahi
+00:00:02 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:02 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:02 - SDL Info (0): GPU driver: asahi
+00:00:02 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:02 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:02 - SDL Info (0): GPU driver: asahi
+00:00:02 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:02 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:02 - SDL Info (0): Color buffer is: R8G8B8A0
+00:00:02 - SDL Info (0): Using DRM renderer
+00:00:02 - FFmpeg: [hevc_mp4toannexb @ 0xffff4c294200] The input looks like it is Annex B already
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] Format nv12 chosen by get_format().
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] probing device /dev/video1
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] driver 'apple-isp' on card 'FaceTime HD Camera' in splane mode
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] probing device /dev/video0
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] driver 'avd' on card 'avd' in mplane mode
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] Could not find a valid device
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] can't configure decoder
+00:00:02 - SDL Error (0): Unable to open decoder for format: 100
+00:00:02 - SDL Info (0): Trying SdlRenderer for codec hevc_v4l2m2m due to compatible pixel format: 0x17
+00:00:02 - SDL Info (0): Using SDL renderer
+00:00:02 - FFmpeg: [hevc_mp4toannexb @ 0xffff4c294290] The input looks like it is Annex B already
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] Format nv12 chosen by get_format().
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] probing device /dev/video1
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] driver 'apple-isp' on card 'FaceTime HD Camera' in splane mode
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] probing device /dev/video0
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] driver 'avd' on card 'avd' in mplane mode
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] Could not find a valid device
+00:00:02 - FFmpeg: [hevc_v4l2m2m @ 0xffff4c114a20] can't configure decoder
+00:00:02 - SDL Error (0): Unable to open decoder for format: 100
+00:00:02 - SDL Warn (0): No renderer can handle output from decoder: hevc_v4l2m2m
+00:00:02 - SDL Error (0): Unable to find working decoder for format: 100
+00:00:02 - SDL Error (0): Unable to load FFmpeg decoder
+00:00:02 - SDL Info (0): V-sync disabled
+00:00:02 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:02 - SDL Info (0): GPU driver: asahi
+00:00:02 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:02 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:02 - SDL Info (0): GPU driver: asahi
+00:00:02 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:02 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:02 - SDL Info (0): GPU driver: asahi
+00:00:02 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:02 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:02 - SDL Info (0): Color buffer is: R8G8B8A0
+00:00:02 - SDL Info (0): Using DRM renderer
+00:00:02 - FFmpeg: [h264 @ 0xffff4c114a20] nal_unit_type: 7(SPS), nal_ref_idc: 3
+00:00:02 - FFmpeg: [h264 @ 0xffff4c114a20] nal_unit_type: 8(PPS), nal_ref_idc: 3
+00:00:02 - FFmpeg: [h264 @ 0xffff4c114a20] nal_unit_type: 5(IDR), nal_ref_idc: 3
+00:00:02 - FFmpeg: [h264 @ 0xffff4c114a20] nal_unit_type: 5(IDR), nal_ref_idc: 3
+00:00:02 - FFmpeg: [h264 @ 0xffff4c114a20] nal_unit_type: 5(IDR), nal_ref_idc: 3
+00:00:02 - FFmpeg: [h264 @ 0xffff4c114a20] nal_unit_type: 5(IDR), nal_ref_idc: 3
+00:00:02 - FFmpeg: [h264 @ 0xffff4c114a20] Decoding VUI
+00:00:02 - FFmpeg: [h264 @ 0xffff4c114a20] Format drm_prime chosen by get_format().
+00:00:02 - FFmpeg: [h264 @ 0xffff4c114a20] Format drm_prime requires hwaccel h264_v4l2request initialisation.
+00:00:02 - FFmpeg: [AVHWFramesContext @ 0xffff4c52b120] Using V4L2 media driver avd (7.2.12) for S264
+00:00:02 - FFmpeg: [AVHWFramesContext @ 0xffff4c52b120] Using CAPTURE buffer format NV12 (1280x720)
+00:00:02 - FFmpeg: [h264 @ 0xffff4c114a20] Reinit context to 1280x720, pix_fmt: drm_prime
+00:00:02 - Qt Info: Processing new PC "3080TI-WIN11.local." from mDNS with local address "<redacted-ip>:47989"
+00:00:02 - Qt Info: Executing request: "http://<redacted-ip>:47989/serverinfo?uniqueid=<redacted-uniqueid>&uuid=ff9c62e955d5434e82ea9f38c9ef7a0d"
+00:00:02 - Qt Info: Executing request: "http://<redacted-ip>:47989/serverinfo?uniqueid=<redacted-uniqueid>&uuid=fc6f64d12a2c43eda1bb3132d933f00d"
+00:00:02 - Qt Info: Processing new PC "DESKTOP-K09EIDR.local." from mDNS with local address "<redacted-ip>:47989"
+00:00:02 - Qt Info: Executing request: "http://<redacted-ip>:47989/serverinfo?uniqueid=<redacted-uniqueid>&uuid=09e7389200c5447e83bf820f2138a949"
+00:00:02 - Qt Info: Executing request: "http://<redacted-ip>:47989/serverinfo?uniqueid=<redacted-uniqueid>&uuid=b47d2654994542eb888f3b55253423a5"
+00:00:02 - Qt Info: Processing new PC "4070Super.local." from mDNS with local address "<redacted-ip>:47989"
+00:00:02 - Qt Info: Executing request: "http://<redacted-ip>:47989/serverinfo?uniqueid=<redacted-uniqueid>&uuid=7558e2f5ea03477f9c65bbd67460d481"
+00:00:02 - Qt Info: Executing request: "http://<redacted-ip>:47989/serverinfo?uniqueid=<redacted-uniqueid>&uuid=94db5a737fb74ad9864f63a3ab79659d"
+00:00:04 - FFmpeg: [V4L2RequestContext @ 0xffff4c111220] Failed waiting on CAPTURE buffer 8
+00:00:04 - SDL Warn (0): Test decode failed (avcodec_send_packet): Invalid data found when processing input
+00:00:04 - SDL Info (0): Trying DrmRenderer for codec h264_v4l2m2m due to preferred pixel format: 0xb2
+00:00:04 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:04 - SDL Info (0): GPU driver: asahi
+00:00:04 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:04 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:04 - SDL Info (0): GPU driver: asahi
+00:00:04 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:04 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:04 - SDL Info (0): GPU driver: asahi
+00:00:04 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:04 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:04 - SDL Info (0): Color buffer is: R8G8B8A0
+00:00:04 - SDL Info (0): Using DRM renderer
+00:00:04 - FFmpeg: [h264_mp4toannexb @ 0xffff4c2a47a0] The input looks like it is Annex B already
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] Format drm_prime chosen by get_format().
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] probing device /dev/video1
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] driver 'apple-isp' on card 'FaceTime HD Camera' in splane mode
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] probing device /dev/video0
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] driver 'avd' on card 'avd' in mplane mode
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] Could not find a valid device
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] can't configure decoder
+00:00:04 - SDL Error (0): Unable to open decoder for format: 1
+00:00:04 - SDL Info (0): Trying DrmRenderer for codec h264_v4l2m2m due to compatible pixel format: 0x17
+00:00:04 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:04 - SDL Info (0): GPU driver: asahi
+00:00:04 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:04 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:04 - SDL Info (0): GPU driver: asahi
+00:00:04 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:04 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:04 - SDL Info (0): GPU driver: asahi
+00:00:04 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:04 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:04 - SDL Info (0): Color buffer is: R8G8B8A0
+00:00:04 - SDL Info (0): Using DRM renderer
+00:00:04 - FFmpeg: [h264_mp4toannexb @ 0xffff4c292b80] The input looks like it is Annex B already
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] Format nv12 chosen by get_format().
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] probing device /dev/video1
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] driver 'apple-isp' on card 'FaceTime HD Camera' in splane mode
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] probing device /dev/video0
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] driver 'avd' on card 'avd' in mplane mode
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] Could not find a valid device
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] can't configure decoder
+00:00:04 - SDL Error (0): Unable to open decoder for format: 1
+00:00:04 - SDL Info (0): Trying SdlRenderer for codec h264_v4l2m2m due to compatible pixel format: 0x17
+00:00:04 - SDL Info (0): Using SDL renderer
+00:00:04 - FFmpeg: [h264_mp4toannexb @ 0xffff4c21f0f0] The input looks like it is Annex B already
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] Format nv12 chosen by get_format().
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] probing device /dev/video1
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] driver 'apple-isp' on card 'FaceTime HD Camera' in splane mode
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] probing device /dev/video0
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] driver 'avd' on card 'avd' in mplane mode
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] Could not find a valid device
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] can't configure decoder
+00:00:04 - SDL Error (0): Unable to open decoder for format: 1
+00:00:04 - SDL Warn (0): No renderer can handle output from decoder: h264_v4l2m2m
+00:00:04 - SDL Info (0): Trying DrmRenderer for codec h264_v4l2m2m due to preferred pixel format: 0xb2
+00:00:04 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:04 - SDL Info (0): GPU driver: asahi
+00:00:04 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:04 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:04 - SDL Info (0): GPU driver: asahi
+00:00:04 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:04 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:04 - SDL Info (0): GPU driver: asahi
+00:00:04 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:04 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:04 - SDL Info (0): Color buffer is: R8G8B8A0
+00:00:04 - SDL Info (0): Using DRM renderer
+00:00:04 - FFmpeg: [h264_mp4toannexb @ 0xffff4c51e050] The input looks like it is Annex B already
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] Format drm_prime chosen by get_format().
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] probing device /dev/video1
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] driver 'apple-isp' on card 'FaceTime HD Camera' in splane mode
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] probing device /dev/video0
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] driver 'avd' on card 'avd' in mplane mode
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] Could not find a valid device
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] can't configure decoder
+00:00:04 - SDL Error (0): Unable to open decoder for format: 1
+00:00:04 - SDL Info (0): Trying DrmRenderer for codec h264_v4l2m2m due to compatible pixel format: 0x17
+00:00:04 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:04 - SDL Info (0): GPU driver: asahi
+00:00:04 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:04 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:04 - SDL Info (0): GPU driver: asahi
+00:00:04 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:04 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:04 - SDL Info (0): GPU driver: asahi
+00:00:04 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:04 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:04 - SDL Info (0): Color buffer is: R8G8B8A0
+00:00:04 - SDL Info (0): Using DRM renderer
+00:00:04 - FFmpeg: [h264_mp4toannexb @ 0xffff4c291ae0] The input looks like it is Annex B already
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] Format nv12 chosen by get_format().
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] probing device /dev/video1
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] driver 'apple-isp' on card 'FaceTime HD Camera' in splane mode
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] probing device /dev/video0
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] driver 'avd' on card 'avd' in mplane mode
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] Could not find a valid device
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] can't configure decoder
+00:00:04 - SDL Error (0): Unable to open decoder for format: 1
+00:00:04 - SDL Info (0): Trying SdlRenderer for codec h264_v4l2m2m due to compatible pixel format: 0x17
+00:00:04 - SDL Info (0): Using SDL renderer
+00:00:04 - FFmpeg: [h264_mp4toannexb @ 0xffff4c245460] The input looks like it is Annex B already
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] Format nv12 chosen by get_format().
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] probing device /dev/video1
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] driver 'apple-isp' on card 'FaceTime HD Camera' in splane mode
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] probing device /dev/video0
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] driver 'avd' on card 'avd' in mplane mode
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] v4l2 output format not supported
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] Could not find a valid device
+00:00:04 - FFmpeg: [h264_v4l2m2m @ 0xffff4c114a20] can't configure decoder
+00:00:04 - SDL Error (0): Unable to open decoder for format: 1
+00:00:04 - SDL Warn (0): No renderer can handle output from decoder: h264_v4l2m2m
+00:00:04 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:04 - SDL Info (0): GPU driver: asahi
+00:00:04 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:04 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:04 - SDL Info (0): GPU driver: asahi
+00:00:04 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:04 - SDL Info (0): Opened DRM render node: /dev/dri/renderD128
+00:00:04 - SDL Info (0): GPU driver: asahi
+00:00:04 - SDL Info (0): Direct rendering via DRM is disabled
+00:00:04 - SDL Info (0): DRM backend supports exporting EGLImage
+00:00:04 - SDL Info (0): Color buffer is: R8G8B8A0
+00:00:04 - SDL Info (0): Using DRM renderer
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] nal_unit_type: 7(SPS), nal_ref_idc: 3
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] nal_unit_type: 8(PPS), nal_ref_idc: 3
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] nal_unit_type: 5(IDR), nal_ref_idc: 3
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] nal_unit_type: 5(IDR), nal_ref_idc: 3
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] nal_unit_type: 5(IDR), nal_ref_idc: 3
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] nal_unit_type: 5(IDR), nal_ref_idc: 3
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] Decoding VUI
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] Format drm_prime chosen by get_format().
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] Invalid setup for format drm_prime: missing configuration.
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] Format drm_prime not usable, retrying get_format() without it.
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] Format yuv420p chosen by get_format().
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] Reinit context to 1280x720, pix_fmt: yuv420p
+00:00:04 - SDL Warn (0): EGLImage export requires hardware-backed frames
+00:00:04 - SDL Warn (0): Backend failed to export EGL image for test frame
+00:00:04 - SDL Warn (0): Test decode failed (testRenderFrame)
+00:00:04 - SDL Info (0): Using SDL renderer
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] nal_unit_type: 7(SPS), nal_ref_idc: 3
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] nal_unit_type: 8(PPS), nal_ref_idc: 3
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] nal_unit_type: 5(IDR), nal_ref_idc: 3
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] nal_unit_type: 5(IDR), nal_ref_idc: 3
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] nal_unit_type: 5(IDR), nal_ref_idc: 3
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] nal_unit_type: 5(IDR), nal_ref_idc: 3
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] Decoding VUI
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] Format yuv420p chosen by get_format().
+00:00:04 - FFmpeg: [h264 @ 0xffff4c114a20] Reinit context to 1280x720, pix_fmt: yuv420p
+00:00:04 - SDL Info (0): FFmpeg-based video decoder chosen
+00:00:14 - SDL Info (0): Received signal: 15
