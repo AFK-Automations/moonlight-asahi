@@ -1,0 +1,108 @@
+From 741eea21cb842d2a577ad346ba476155ef059c9f Mon Sep 17 00:00:00 2001
+From: AFK Automations <263102267+AFK-Automations@users.noreply.github.com>
+Date: Fri, 30 Oct 2026 23:18:06 -0500
+Subject: [PATCH] avcodec/v4l2_request_hevc: use slice-relative slice offsets
+ on Apple AVD
+
+The Apple AVD driver (drivers/media/platform/apple/avd/avd-hevc.c) walks
+the OUTPUT buffer one slice at a time: it adds bit_size / 8 to its running
+offset after each slice and reads the slice data at
+offset + data_byte_offset with size bit_size / 8 - data_byte_offset.
+That is, bit_size must cover the whole slice NAL (header included) and
+data_byte_offset must be relative to the start of that slice.
+
+This hwaccel sent bit_size = slice data only and data_byte_offset relative
+to the start of the OUTPUT buffer, so the driver fed the firmware a slice
+that was short by the header length (and, for later slices, at the wrong
+address). Every HEVC picture, intra included, failed with
+'avd: H0 error' / 'Frame processing timed out!' in the kernel log and
+'Failed waiting on CAPTURE buffer' here.
+
+Detect the avd driver with VIDIOC_QUERYCAP and use the slice-relative
+layout only there; other drivers keep the existing behaviour.
+
+Tested on MacBook Pro M1 Pro (T6000), kernel 7.2.0-1001-asahi-arm,
+avd 7.2.12: HEVC 1080p60 x265 clip 180/180 frames bit-identical to
+software decode, intra-only/P-only/WPP variants all bit-identical,
+0 kernel avd messages.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ libavcodec/v4l2_request_hevc.c | 26 +++++++++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
+
+diff --git a/libavcodec/v4l2_request_hevc.c b/libavcodec/v4l2_request_hevc.c
+index 26cba2c..a909db9 100644
+--- a/libavcodec/v4l2_request_hevc.c
++++ b/libavcodec/v4l2_request_hevc.c
+@@ -18,6 +18,10 @@
+ 
+ #include "config.h"
+ 
++#include <string.h>
++#include <sys/ioctl.h>
++
++#include "libavutil/hwcontext_v4l2request_internal.h"
+ #include "libavutil/mem.h"
+ #include "hevc/hevcdec.h"
+ #include "hwaccel_internal.h"
+@@ -34,6 +38,9 @@ typedef struct V4L2RequestContextHEVC {
+     unsigned int max_slice_params;
+     unsigned int max_entry_point_offsets;
+     bool has_scaling_matrix;
++    /* Apple AVD: bit_size covers the whole slice NAL and data_byte_offset is
++     * relative to the start of that slice, not to the OUTPUT buffer. */
++    bool slice_relative_offsets;
+ } V4L2RequestContextHEVC;
+ 
+ typedef struct V4L2RequestControlsHEVC {
+@@ -177,6 +184,7 @@ static void fill_decode_params(struct v4l2_ctrl_hevc_decode_params *decode_param
+ 
+ static int fill_slice_params(V4L2RequestControlsHEVC *controls, int slice,
+                              uint32_t size, bool max_entry_point_offsets,
++                             bool slice_relative_offsets,
+                              const HEVCContext *h)
+ {
+     struct v4l2_ctrl_hevc_slice_params *slice_params = &controls->frame_slice_params[slice];
+@@ -186,8 +194,10 @@ static int fill_slice_params(V4L2RequestControlsHEVC *controls, int slice,
+     int i, offsets;
+ 
+     *slice_params = (struct v4l2_ctrl_hevc_slice_params) {
+-        .bit_size = (size - sh->data_offset) * 8,
+-        .data_byte_offset = controls->pic.output->bytesused + sh->data_offset,
++        .bit_size = slice_relative_offsets ? size * 8 :
++                    (size - sh->data_offset) * 8,
++        .data_byte_offset = slice_relative_offsets ? sh->data_offset :
++                            controls->pic.output->bytesused + sh->data_offset,
+         .num_entry_point_offsets = sh->num_entry_point_offsets,
+ 
+         /* ISO/IEC 23008-2, ITU-T Rec. H.265: NAL unit header */
+@@ -606,7 +616,8 @@ static int v4l2_request_hevc_decode_slice(AVCodecContext *avctx,
+         }
+ 
+         ret = fill_slice_params(controls, slice, size,
+-                                !!ctx->max_entry_point_offsets, h);
++                                !!ctx->max_entry_point_offsets,
++                                ctx->slice_relative_offsets, h);
+         if (ret)
+             return ret;
+     }
+@@ -653,6 +664,15 @@ static int v4l2_request_hevc_post_frames_ctx(AVCodecContext *avctx)
+         .id = V4L2_CID_STATELESS_HEVC_SLICE_PARAMS,
+     };
+ 
++    {
++        struct v4l2_capability cap = { 0 };
++        ctx->slice_relative_offsets =
++            ioctl(ctx->base.fctxi->video_fd, VIDIOC_QUERYCAP, &cap) >= 0 &&
++            !strcmp((const char *)cap.driver, "avd");
++        if (ctx->slice_relative_offsets)
++            av_log(ctx, AV_LOG_VERBOSE, "Using slice-relative HEVC slice offsets for avd\n");
++    }
++
+     ctx->decode_mode = ff_v4l2_request_query_control_default_value(avctx,
+                                         V4L2_CID_STATELESS_HEVC_DECODE_MODE);
+     if (ctx->decode_mode != V4L2_STATELESS_HEVC_DECODE_MODE_SLICE_BASED &&
+-- 
+2.53.0
+

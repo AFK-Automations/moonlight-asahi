@@ -1,0 +1,4 @@
+PASS test1080hevc.mp4       frames=180/180 wall=0.24s fps=739.5 kernel_avd=0 hw="Using V4L2 media driver avd (7.2.12) for S265"
+PASS test720.mp4            frames=90/90 wall=0.14s fps=656.6 kernel_avd=0 hw="Using V4L2 media driver avd (7.2.12) for S264"
+PASS test720.h265           frames=60/60 wall=0.06s fps=963.4 kernel_avd=0 hw="Using V4L2 media driver avd (7.2.12) for S265"
+logs: build/candA-final

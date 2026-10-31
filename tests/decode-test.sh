@@ -14,6 +14,7 @@ for kv in "$@"; do export "$kv"; done
 HERE=$(cd "$(dirname "$0")" && pwd)
 CLIPS=${CLIPS_DIR:-$HERE/clips}
 LOGDIR=${LOGDIR:-$(mktemp -d)}
+mkdir -p "$LOGDIR"
 FFPROBE=${FFPROBE:-/usr/bin/ffprobe}
 
 case "$HWACCEL" in
