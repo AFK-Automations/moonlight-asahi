@@ -18,3 +18,9 @@ YYYY-MM-DD | decision | why
 2026-10-30 | No Moonlight source patches in v0.1.0 | 6.2.0 already treats an unknown DRM_PRIME hwaccel (v4l2request) as zero-copy DRM/EGL
 2026-10-30 | Phase 7 (live stream) skipped | no paired host on this machine; pairing needs a PIN on the host
 2026-10-30 | moonlight-asahi shares Moonlight.conf with stock moonlight-qt (same Qt org/app name) | keeps pairing; coder backs the file up before every run and checks it is unchanged
+2026-11-01 | PM-20261101-02 supersedes PM-20261030-01 (voided); its Phases 7 and 9 replaced | PM
+2026-11-01 | patches/ffmpeg/0006: trim trailing zero bytes from H.264/HEVC slices on avd only | root cause of live NVENC black screen; guard style of 0005
+2026-11-01 | patches/ffmpeg/0007: re-query OUTPUT buffer caps after S_FMT, for all drivers (no avd guard) | correct for every driver: caps can depend on the format; fixes H.264 multi-slice on avd
+2026-11-01 | Live captures stay in tests/private/ (git-ignored); public regressions are synthetic (tests/clips/regress/*-zeropad.*) | CEO: captures are pictures of the owner's desktop
+2026-11-01 | README recommends H.264 for 120 fps at native/4K | only codec holding ~119 fps there (HEVC host-limited to 107-115 fps), same CPU
+2026-11-01 | Package version stays 0.1.0 | 0.1.0 was never published; the release ships with patches 0001-0007

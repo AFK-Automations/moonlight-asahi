@@ -15,3 +15,14 @@ Read this at the start of every session. Append every gotcha.
 - Moonlight's qmake build dir keeps header dependency paths; wipe build/moonlight when the FFmpeg include path changes.
 - /sys/class/video4linux/videoN/name is "avd" for the decoder (the ISP webcam is "apple-isp"); the numbering can swap between boots.
 - HEVC Main10 test decode works in hardware, but Moonlight's DRM/EGL renderer here can't do HDR, so HDR formats report "Unable to find working decoder". That's expected for SDR use.
+- (2026-11-01) Live NVENC streams pad every CBR picture with hundreds of trailing_zero_8bits after the slice NAL. AVD firmware fails slices that end in zeros (HEVC "H0 error", H.264 "H4 error", then "Frame processing timed out!"). Synthetic x265/x264 clips never have this padding, so clip tests pass while live streams show a black screen. Fixed by patches/ffmpeg/0006. Keep tests/clips/regress/*-zeropad.* in the referee.
+- (2026-11-01) GStreamer v4l2sl*dec losing exactly the last frame of a capture is the same zero-padding bug: h265parse/h264parse strip trailing zeros only when they see the next start code, so the frame before EOS keeps them. It is not a truncated packet.
+- (2026-11-01) FFmpeg read V4L2 OUTPUT buffer capabilities before setting the codec format. avd only advertises SUPPORTS_M2M_HOLD_CAPTURE_BUF (0x20) for H264_SLICE, so multi-slice H.264 was sent one slice per "frame" and failed. Moonlight's H.264 self-test clip is 4 slices/picture, so Moonlight refused H.264. Fixed by patches/ffmpeg/0007. Capabilities can depend on format: query them after S_FMT.
+- (2026-11-01) Look at the bytes first: equal-sized packets (CBR) + trailing-zero counts per NAL found bug A faster than control-field dumps would have.
+- (2026-11-01) Check that encoder-permutation clips actually differ (md5sum): 7 of the PM's x265 variants were byte-identical, so their x265 params never reached the encoder.
+- (2026-11-01) LD_LIBRARY_PATH pointing at an FFmpeg build tree also hijacks /usr/bin/ffmpeg and gst (same SONAMEs). Scope it to the binary under test (FFMPEG_HW_LD in the referee).
+- (2026-11-01) Never `pkill -f /opt/moonlight-asahi/...`: -f matches your own shell's command line and kills it. Use `pkill -x moonlight`.
+- (2026-11-01) Only one Moonlight instance can run at a time (stock and moonlight-asahi included). Kill leftovers before a test or the new one exits immediately.
+- (2026-11-01) Never pass `--quit-after` to `moonlight stream`: it quits the app on the host (the host runs a live bot). Pass `--no-quit-after` explicitly.
+- (2026-11-01) Moonlight prints "Global video stats" (network/decode/render fps, average decoding time, drops) on a clean exit. Stop it with SIGINT to get them.
+- (2026-11-01) HEVC 120 fps at 3456x2234/4K arrived from the 4070 SUPER at 107-115 fps (host-limited: decode fps = network fps, host latency up). H.264 held ~119 fps there.

@@ -1,0 +1,22 @@
+args: <host> Desktop --resolution 3840x2160 --fps 60 --bitrate 80000 --video-codec HEVC --no-quit-after
+decoder: FFmpeg: [AVHWFramesContext @ 0xffff44001d50] Using V4L2 media driver avd (7.2.12) for S265
+first video packet: 1323 ms after launch
+idr_requests: 1
+capture_failures: 0
+send_packet_failures: 0
+kernel_avd_lines: 0
+network_drop_lines: 0
+Global video stats
+------------------
+Incoming frame rate from network: 59.77 FPS
+Decoding frame rate: 59.77 FPS
+Rendering frame rate: 59.77 FPS
+Host processing latency min/max/average: 9.2/69.4/10.1 ms
+Frames dropped by your network connection: 0.00%
+Frames dropped due to network jitter: 0.00%
+Average network latency: 2 ms (variance: 1 ms)
+Average decoding time: 5.90 ms
+Average frame queue delay: 0.03 ms
+Average rendering time (including monitor V-sync latency): 0.25 ms
+cpu_samples: 30  median: 7.0  max: 33.0
+moonlight.conf unchanged: yes

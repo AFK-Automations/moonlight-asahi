@@ -2,45 +2,52 @@
 
 [Moonlight](https://github.com/moonlight-stream/moonlight-qt) game streaming client for Apple Silicon Macs running **Ubuntu Asahi**, built to use the Mac's **hardware video decoder (Apple AVD)**.
 
-Stock Moonlight 6.2.0 reaches the AVD decoder on Asahi, but its bundled FFmpeg sends requests the `avd` driver can't decode. The kernel logs `avd: H0 error` / `Frame processing timed out!` and Moonlight falls back to software decode.
-This project builds Moonlight 6.2.0 against a patched FFmpeg 8.1 (V4L2 request API) that decodes H.264 and HEVC on the AVD, bit-identical to software decode.
+Stock Moonlight 6.2.0 reaches the AVD decoder on Asahi, but its bundled FFmpeg sends requests the `avd` driver can't decode. The kernel logs `avd: H0 error` / `Frame processing timed out!`, and Moonlight falls back to software decode or shows a black screen.
+This project builds Moonlight 6.2.0 against a patched FFmpeg 8.1 (V4L2 request API) that decodes H.264 and HEVC on the AVD, including live NVENC streams up to 4K at 120 fps.
 
-Status: **v0.1.0: clip decode verified. Live streaming not yet measured** (see [What is not verified](#what-is-not-verified)).
+Status: **v0.1.0: verified on one machine against one host** (tables below).
 
 ## Verified on
 
-Exactly one configuration so far:
-
 | | |
 |---|---|
-| Machine | MacBook Pro 16" M1 Pro (T6000, `apple,j316s`) |
+| Client | MacBook Pro 16" M1 Pro (T6000, `apple,j316s`), built-in 3456x2234 120 Hz panel |
 | OS | Ubuntu Asahi 26.04.1 LTS, GNOME 50 Wayland |
 | Kernel | `7.2.0-1001-asahi-arm` (Ubuntu Asahi PPA), in-tree `apple-avd` driver 7.2.12 (no kernel patches) |
 | AVD firmware | built from [AsahiLinux/avd-fw](https://github.com/AsahiLinux/avd-fw) commit `c870554` |
+| Host | RTX 4070 SUPER, Apollo 0.4.6 (NVENC), wired LAN |
 
-Other M1/M2 machines with the same kernel and firmware will probably work. That hasn't been tested.
+Other M1/M2 machines with the same kernel and firmware will probably work, and other hosts (Sunshine, other GPUs) too. That hasn't been tested.
 
-## What works (measured)
+## Live streaming (measured, 60 s per row)
 
-Decode of test clips through the packaged FFmpeg (`/opt/moonlight-asahi/bin/ffmpeg -hwaccel v4l2request`, from [docs/evidence/stream-results.md](docs/evidence/stream-results.md)):
+| Codec | Resolution | fps requested | fps decoded and rendered | Avg decode time | Client CPU (median, % of one core) | Decode failures |
+|---|---|---|---|---|---|---|
+| HEVC | 1920x1080 | 120 | 118.5 | 1.5 ms | 9% | 0 |
+| HEVC | 3456x2234 | 120 | 114.8 * | 4.3 ms | 10% | 0 |
+| HEVC | 3840x2160 | 60 | 59.8 | 5.9 ms | 7% | 0 |
+| HEVC | 3840x2160 | 120 | 107.2 * | 4.8 ms | 10% | 0 |
+| H.264 | 3456x2234 | 120 | 118.5 | 5.6 ms | 10% | 0 |
+| H.264 | 3840x2160 | 120 | 118.8 | 6.1 ms | 10% | 0 |
 
-| Codec | Clip | Frames | Decode speed | Kernel avd errors | Matches software decode |
-|---|---|---|---|---|---|
-| H.264 | 1280x720, 30 fps | 90/90 | 677 fps | 0 | 90/90 frames bit-identical |
-| HEVC Main | 1920x1080, 60 fps | 180/180 | 731 fps | 0 | 180/180 bit-identical |
-| HEVC Main | 1280x720 Annex-B elementary stream (as Moonlight receives it) | 60/60 | 954 fps | 0 | 60/60 bit-identical |
+\* The host delivered only that many frames: decode fps = network fps, and the host's processing latency rose. These are limits of the host's HEVC encoder at that size, not of this client.
+0% network drops, 0 kernel decoder errors in every run. Full table: [docs/evidence/stream-results.md](docs/evidence/stream-results.md).
 
-Speeds are wall-clock and include process startup. Moonlight's own startup decoder test selects `hevc_v4l2request` on the `avd` driver with zero-copy DRM_PRIME output ("FFmpeg-based video decoder chosen", 0 kernel errors).
+**Recommended codec: H.264** for 120 fps at native or 4K resolution. It's the only codec that held ~119 fps there, at the same CPU. HEVC is fine at 1080p120 and 4K60 and needs less bandwidth.
+Set it in Moonlight's settings (Video codec), or with `moonlight-asahi stream <host> Desktop --video-codec H.264`.
 
-## What does not work / is not verified
+## Clip decode (bit-exact check)
 
-<a name="what-is-not-verified"></a>
+Every clip in `tests/clips/` and `tests/clips/regress/` (23 clips: x264/x265 variants, multi-slice H.264, zero-padded H.264/HEVC like NVENC sends) decodes completely, bit-identical to software decode, with 0 kernel errors.
+Run it yourself with `tests/decode-test.sh --referee tests/clips/*.mp4 tests/clips/regress/*`.
 
-- **Live streaming has not been measured yet.** The test machine wasn't paired with a host when v0.1.0 was built, so there are no CPU, latency or frame-drop numbers. Results will be added to `docs/evidence/`.
-- **HDR (HEVC Main10) streams**: the decoder accepts 10-bit, but Moonlight's renderer on this setup has no HDR support, so Moonlight disables HDR. Stream SDR.
-- **AV1**: the AVD has no AV1 decoder. Moonlight falls back to software (dav1d) if the host only sends AV1. Choose HEVC or H.264.
-- **VP9**: built in, but not tested (Moonlight doesn't use it).
-- **Fedora Asahi Remix**: not packaged yet (planned for v2).
+## Known issues / not supported
+
+- **HDR (HEVC Main10):** the decoder accepts 10-bit, but Moonlight's renderer on this setup has no HDR support. Moonlight logs "Unable to find working decoder for format: 200" and streams SDR.
+- **AV1:** the AVD has no AV1 decoder. Moonlight falls back to software (dav1d) if the host only offers AV1. Pick H.264 or HEVC.
+- **VP9:** built in but untested (Moonlight doesn't use it).
+- **One Moonlight at a time:** close stock Moonlight before starting moonlight-asahi (they share settings and pairing).
+- **Fedora Asahi Remix:** not packaged yet (planned for v2).
 
 ## Install
 
@@ -75,7 +82,7 @@ cd moonlight-asahi
 
 | Component | Source | Pinned |
 |---|---|---|
-| FFmpeg | [Kwiboo/FFmpeg](https://github.com/Kwiboo/FFmpeg) branch `v4l2-request-n8.1` | `b57fbbe` + `patches/ffmpeg/0001-0005` |
+| FFmpeg | [Kwiboo/FFmpeg](https://github.com/Kwiboo/FFmpeg) branch `v4l2-request-n8.1` | `b57fbbe` + `patches/ffmpeg/0001-0007` |
 | Moonlight | [moonlight-stream/moonlight-qt](https://github.com/moonlight-stream/moonlight-qt) | tag `v6.2.0` (`de2467e`), unmodified |
 
 Test the decoder on your machine:
@@ -99,6 +106,8 @@ FFmpeg mainline has no V4L2 request support yet. Kwiboo's branch adds it, and th
 | 0001, 0002 | [aquarat/apple-avd-driver](https://github.com/aquarat/apple-avd-driver) | Cacheable CAPTURE buffers and no needless cache clean (much faster CPU readback) |
 | 0003, 0004 | aquarat | Vulkan import of multi-plane NV12/P010 DRM frames, and a plane-offset workaround for Mesa's Honeykrisp driver |
 | **0005** | this repo | **HEVC fix.** The `avd` driver expects each slice's `bit_size` to cover the whole slice NAL and `data_byte_offset` to be relative to that slice. Kwiboo's code sent a data-only size and a buffer-relative offset, so every HEVC picture (even intra-only) hung the firmware. Applied only when the driver is `avd`. |
+| **0006** | this repo | **Live NVENC streams.** NVENC pads each CBR picture with hundreds of trailing zero bytes. The AVD firmware fails slices that end in that padding, so every live frame failed (black screen). The fix trims them (avd only); a slice can never end in a zero byte. |
+| **0007** | this repo | **Multi-slice H.264.** FFmpeg read the decoder's buffer capabilities before choosing the H.264 format, missed that avd supports multi-slice ("hold capture buffer") for H.264, and sent each slice as a whole frame. Moonlight's H.264 self-test uses 4 slices, so it refused H.264. The fix re-reads the capabilities after setting the format. |
 
 Details and raw logs: [docs/evidence/](docs/evidence/). We also tested a VA-API route ([libva-v4l2_request](https://github.com/Connorbelez/libva-v4l2_request) + Ubuntu's FFmpeg). It passes the same clips but is slower, so it isn't used. See [candidate-B.md](docs/evidence/candidate-B.md).
 
