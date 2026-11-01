@@ -1,0 +1,120 @@
+From d13ba059ee3dd898a8fc5a627572544bea246891 Mon Sep 17 00:00:00 2001
+From: AFK Automations <263102267+AFK-Automations@users.noreply.github.com>
+Date: Sun, 1 Nov 2026 12:37:48 -0600
+Subject: [PATCH 6/7] avcodec/v4l2_request: drop trailing_zero_8bits from
+ slices on Apple AVD
+
+NVIDIA NVENC pads CBR pictures with trailing_zero_8bits after the slice
+NAL (300-1100 zero bytes per 1080p IDR picture seen from Apollo/Sunshine).
+FFmpeg's NAL splitter keeps them in the raw slice data, so the hwaccel
+copied them into the OUTPUT buffer and the slice size. The Apple AVD
+firmware then fails the picture: 'avd: H0 error' (HEVC) or 'H4 error'
+(H.264), 'Frame processing timed out!', and 'Failed waiting on CAPTURE
+buffer' here. Every IDR of a live Moonlight stream failed, i.e. a black
+screen. GStreamer's parser strips the zeros when it finds the next start
+code, which is why it only fails on the last picture of a padded file.
+
+A slice NAL always ends in rbsp_stop_one_bit, so trailing 0x00 bytes never
+belong to it. Trim them before submission on the avd driver.
+
+Tested on M1 Pro, kernel 7.2.0-1001-asahi-arm, avd 7.2.12: live NVENC
+HEVC 1080p capture 10/10 and 5/5 frames bit-identical to software decode,
+0 kernel avd messages (before: 0/10, 20 messages); synthetic padded H.264
+32/32 (before 12/32) and HEVC 60/60 (before 3/60).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ libavcodec/v4l2_request_h264.c | 20 ++++++++++++++++++++
+ libavcodec/v4l2_request_hevc.c | 10 ++++++++++
+ 2 files changed, 30 insertions(+)
+
+diff --git a/libavcodec/v4l2_request_h264.c b/libavcodec/v4l2_request_h264.c
+index 5abf631..ac0fd20 100644
+--- a/libavcodec/v4l2_request_h264.c
++++ b/libavcodec/v4l2_request_h264.c
+@@ -18,6 +18,10 @@
+ 
+ #include "config.h"
+ 
++#include <string.h>
++#include <sys/ioctl.h>
++
++#include "libavutil/hwcontext_v4l2request_internal.h"
+ #include "h264dec.h"
+ #include "hwaccel_internal.h"
+ #include "hwconfig.h"
+@@ -28,6 +32,9 @@ typedef struct V4L2RequestContextH264 {
+     V4L2RequestContext base;
+     enum v4l2_stateless_h264_decode_mode decode_mode;
+     enum v4l2_stateless_h264_start_code start_code;
++    /* Apple AVD: the firmware hangs when slice data ends in trailing_zero_8bits
++     * (NVENC pads CBR pictures with them). */
++    bool trim_trailing_zeros;
+ } V4L2RequestContextH264;
+ 
+ typedef struct V4L2RequestControlsH264 {
+@@ -368,6 +375,12 @@ static int v4l2_request_h264_decode_slice(AVCodecContext *avctx,
+     V4L2RequestControlsH264 *controls = h->cur_pic_ptr->hwaccel_picture_private;
+     int i, ret, count;
+ 
++    /* A slice NAL always ends with rbsp_stop_one_bit, so trailing 0x00 bytes
++     * are trailing_zero_8bits padding that belongs to no NAL unit. */
++    if (ctx->trim_trailing_zeros)
++        while (size > 1 && !buffer[size - 1])
++            size--;
++
+     if (ctx->decode_mode == V4L2_STATELESS_H264_DECODE_MODE_SLICE_BASED &&
+         controls->num_slices) {
+         ret = v4l2_request_h264_queue_decode(avctx, false);
+@@ -457,6 +470,13 @@ static int v4l2_request_h264_post_frames_ctx(AVCodecContext *avctx)
+         { .id = V4L2_CID_STATELESS_H264_START_CODE, },
+     };
+ 
++    {
++        struct v4l2_capability cap = { 0 };
++        ctx->trim_trailing_zeros =
++            ioctl(ctx->base.fctxi->video_fd, VIDIOC_QUERYCAP, &cap) >= 0 &&
++            !strcmp((const char *)cap.driver, "avd");
++    }
++
+     ctx->decode_mode = ff_v4l2_request_query_control_default_value(avctx,
+                                             V4L2_CID_STATELESS_H264_DECODE_MODE);
+     if (ctx->decode_mode != V4L2_STATELESS_H264_DECODE_MODE_SLICE_BASED &&
+diff --git a/libavcodec/v4l2_request_hevc.c b/libavcodec/v4l2_request_hevc.c
+index a909db9..16de9c6 100644
+--- a/libavcodec/v4l2_request_hevc.c
++++ b/libavcodec/v4l2_request_hevc.c
+@@ -41,6 +41,9 @@ typedef struct V4L2RequestContextHEVC {
+     /* Apple AVD: bit_size covers the whole slice NAL and data_byte_offset is
+      * relative to the start of that slice, not to the OUTPUT buffer. */
+     bool slice_relative_offsets;
++    /* Apple AVD: the firmware hangs when slice data ends in trailing_zero_8bits
++     * (NVENC pads CBR pictures with hundreds of them). */
++    bool trim_trailing_zeros;
+ } V4L2RequestContextHEVC;
+ 
+ typedef struct V4L2RequestControlsHEVC {
+@@ -582,6 +585,12 @@ static int v4l2_request_hevc_decode_slice(AVCodecContext *avctx,
+     const SliceHeader *sh = &h->sh;
+     int ret, slice = controls->num_slice_params;
+ 
++    /* A slice NAL always ends with rbsp_stop_one_bit, so trailing 0x00 bytes
++     * are trailing_zero_8bits padding that belongs to no NAL unit. */
++    if (ctx->trim_trailing_zeros)
++        while (size > sh->data_offset + 1 && !buffer[size - 1])
++            size--;
++
+     if (ctx->decode_mode == V4L2_STATELESS_HEVC_DECODE_MODE_SLICE_BASED &&
+         (slice >= ctx->max_slice_params || (ctx->max_entry_point_offsets &&
+          (controls->num_entry_point_offsets + sh->num_entry_point_offsets > ctx->max_entry_point_offsets)))) {
+@@ -669,6 +678,7 @@ static int v4l2_request_hevc_post_frames_ctx(AVCodecContext *avctx)
+         ctx->slice_relative_offsets =
+             ioctl(ctx->base.fctxi->video_fd, VIDIOC_QUERYCAP, &cap) >= 0 &&
+             !strcmp((const char *)cap.driver, "avd");
++        ctx->trim_trailing_zeros = ctx->slice_relative_offsets;
+         if (ctx->slice_relative_offsets)
+             av_log(ctx, AV_LOG_VERBOSE, "Using slice-relative HEVC slice offsets for avd\n");
+     }
+-- 
+2.53.0
+

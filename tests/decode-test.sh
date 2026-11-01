@@ -4,7 +4,63 @@
 #
 # Usage: tests/decode-test.sh <ffmpeg-binary> <v4l2request|vaapi> [VAR=value ...]
 # PASS per clip = all frames decoded + hardware-path log line + 0 new kernel avd lines.
+#
+# Referee mode: tests/decode-test.sh --referee <clip>...
+#   Decodes each clip three ways and prints one row per clip:
+#   software (system ffmpeg) | GStreamer v4l2sl*dec on AVD | our ffmpeg -hwaccel v4l2request
+#   A hardware column PASSes when it decodes as many frames as software with 0 kernel avd lines.
+#   FFMPEG_HW selects the ffmpeg under test (default /opt/moonlight-asahi/bin/ffmpeg);
+#   FFMPEG_HW_LD is used as its LD_LIBRARY_PATH (e.g. an uninstalled build tree).
+#   The software and GStreamer columns always run without LD_LIBRARY_PATH.
+#   Exit code: 0 only if the v4l2request column passes for every clip.
 set -u
+
+kernel_avd_since() { # "YYYY-mm-dd HH:MM:SS" -> count of kernel avd lines since then
+  journalctl -b -k --since "$1" --no-pager -q 2>/dev/null | grep -ci 'avd' || true
+}
+
+referee() {
+  local ld=${FFMPEG_HW_LD:-${LD_LIBRARY_PATH:-}}
+  unset LD_LIBRARY_PATH
+  local FF_HW=${FFMPEG_HW:-/opt/moonlight-asahi/bin/ffmpeg} rc=0
+  printf '%-34s | %-9s | %-26s | %-26s\n' clip software "gstreamer v4l2sl" "ffmpeg v4l2request"
+  for clip in "$@"; do
+    local name codec sw since gst gk ff fk gcol fcol demux parse dec
+    name=$(basename "$clip")
+    codec=$(/usr/bin/ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$clip")
+    sw=$(/usr/bin/ffmpeg -nostdin -v error -i "$clip" -an -f framemd5 - 2>/dev/null | grep -vc '^#')
+    case "$codec" in
+      h264) parse=h264parse; dec=v4l2slh264dec ;;
+      hevc) parse=h265parse; dec=v4l2slh265dec ;;
+      *) echo "$name: unsupported codec $codec"; rc=1; continue ;;
+    esac
+    case "$clip" in *.mp4|*.mov) demux="qtdemux !" ;; *.mkv) demux="matroskademux !" ;; *) demux="" ;; esac
+
+    sleep 1; since=$(date '+%Y-%m-%d %H:%M:%S')
+    # shellcheck disable=SC2086
+    gst=$(timeout 60 gst-launch-1.0 -v filesrc location="$clip" ! $demux $parse ! $dec ! \
+          fakesink silent=false sync=false 2>&1 | grep -c 'fakesink0: last-message = chain')
+    sleep 1; gk=$(kernel_avd_since "$since")
+
+    since=$(date '+%Y-%m-%d %H:%M:%S')
+    ff=$(LD_LIBRARY_PATH=$ld timeout 120 "$FF_HW" -nostdin -v error -hwaccel v4l2request -hwaccel_output_format drm_prime \
+         -i "$clip" -an -vf hwdownload,format=nv12 -f framemd5 - 2>/dev/null | grep -vc '^#')
+    sleep 1; fk=$(kernel_avd_since "$since")
+
+    verdict() { [ "$1" -eq "$sw" ] && [ "$2" -eq 0 ] && echo PASS || echo FAIL; }
+    gcol="$(verdict "$gst" "$gk") $gst/$sw avd=$gk"
+    fcol="$(verdict "$ff" "$fk") $ff/$sw avd=$fk"
+    [ "$(verdict "$ff" "$fk")" = PASS ] || rc=1
+    printf '%-34s | %-9s | %-26s | %-26s\n' "$name" "$sw" "$gcol" "$fcol"
+  done
+  return $rc
+}
+
+if [ "${1:-}" = --referee ]; then
+  shift
+  referee "$@"
+  exit $?
+fi
 
 FFMPEG=${1:?usage: $0 <ffmpeg-binary> <v4l2request|vaapi> [VAR=value ...]}
 HWACCEL=${2:?usage: $0 <ffmpeg-binary> <v4l2request|vaapi> [VAR=value ...]}

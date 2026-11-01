@@ -1,0 +1,54 @@
+From 3c1a5e2ac302203b1ec157efc6d0132f3b9d957b Mon Sep 17 00:00:00 2001
+From: AFK Automations <263102267+AFK-Automations@users.noreply.github.com>
+Date: Sun, 1 Nov 2026 12:37:48 -0600
+Subject: [PATCH 7/7] avutil/hwcontext_v4l2request: re-query OUTPUT buffer caps
+ after setting the format
+
+The OUTPUT queue capabilities were read with VIDIOC_CREATE_BUFS before the
+codec pixelformat was set. Drivers may advertise some capabilities only
+for some formats: Apple AVD sets V4L2_BUF_CAP_SUPPORTS_M2M_HOLD_CAPTURE_BUF
+only once the OUTPUT format is H264_SLICE (caps 0x1d before, 0x3d after).
+With the stale value ff_v4l2_request_decode_slice() took the 'no hold
+support' fallback and queued every slice of a multi-slice picture as a
+complete frame, which the AVD firmware rejects ('H4 error', 'Frame
+processing timed out!'). Moonlight's built-in H.264 test clip has four
+slices per picture, so Moonlight refused H.264 entirely.
+
+Query the OUTPUT capabilities again after S_FMT.
+
+Tested on M1 Pro, avd 7.2.12: x264 slices=4 720p 30/30 frames, 0 kernel
+avd messages (before: 30 frames decoded with 60 kernel messages).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ libavutil/hwcontext_v4l2request.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/libavutil/hwcontext_v4l2request.c b/libavutil/hwcontext_v4l2request.c
+index 6876ed0..8014b8f 100644
+--- a/libavutil/hwcontext_v4l2request.c
++++ b/libavutil/hwcontext_v4l2request.c
+@@ -487,6 +487,20 @@ static int v4l2request_probe_video_device(AVHWFramesContext *hwfc,
+         goto fail;
+     }
+ 
++    /*
++     * Query OUTPUT buffer capabilities again now that the codec pixelformat
++     * is set: drivers may only offer some capabilities for some formats, e.g.
++     * Apple AVD only sets SUPPORTS_M2M_HOLD_CAPTURE_BUF for H264_SLICE. With
++     * the stale value, multi-slice pictures were queued one slice per frame.
++     */
++    buffers = (struct v4l2_create_buffers) {
++        .count = 0,
++        .memory = V4L2_MEMORY_MMAP,
++        .format.type = fctxi->output.format.type,
++    };
++    if (ioctl(fctxi->video_fd, VIDIOC_CREATE_BUFS, &buffers) >= 0)
++        fctxi->output.capabilities = buffers.capabilities;
++
+     /*
+      * Set any codec specific controls that can help assist the driver
+      * make a decision on what CAPTURE buffer format can be used.
+-- 
+2.53.0
+

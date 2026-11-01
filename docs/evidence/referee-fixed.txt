@@ -1,0 +1,25 @@
+clip                               | software  | gstreamer v4l2sl           | ffmpeg v4l2request        
+test1080hevc.mp4                   | 180       | PASS 180/180 avd=0         | PASS 180/180 avd=0        
+test720.mp4                        | 90        | PASS 90/90 avd=0           | PASS 90/90 avd=0          
+test720.h265                       | 60        | PASS 60/60 avd=0           | PASS 60/60 avd=0          
+h264s4.mp4                         | 30        | PASS 30/30 avd=0           | PASS 30/30 avd=0          
+h264-zeropad.h264                  | 32        | FAIL 31/32 avd=2           | PASS 32/32 avd=0          
+hevc-amp1.mp4                      | 30        | PASS 30/30 avd=0           | PASS 30/30 avd=0          
+hevc-aud.mp4                       | 30        | PASS 30/30 avd=0           | PASS 30/30 avd=0          
+hevc-combo.mp4                     | 30        | PASS 30/30 avd=0           | PASS 30/30 avd=0          
+hevc-ctu32.mp4                     | 30        | PASS 30/30 avd=0           | PASS 30/30 avd=0          
+hevc-deblk.mp4                     | 30        | PASS 30/30 avd=0           | PASS 30/30 avd=0          
+hevc-full4.mp4                     | 30        | PASS 30/30 avd=0           | PASS 30/30 avd=0          
+hevc-fullalign1.mp4                | 30        | PASS 30/30 avd=0           | PASS 30/30 avd=0          
+hevc-fullrange.mp4                 | 30        | PASS 30/30 avd=0           | PASS 30/30 avd=0          
+hevc-hd4.mp4                       | 30        | PASS 30/30 avd=0           | PASS 30/30 avd=0          
+hevc-idronly.mp4                   | 30        | PASS 30/30 avd=0           | PASS 30/30 avd=0          
+hevc-intrarefresh.mp4              | 30        | PASS 30/30 avd=0           | PASS 30/30 avd=0          
+hevc-lowlat.mp4                    | 30        | PASS 30/30 avd=0           | PASS 30/30 avd=0          
+hevc-nostrongintra.mp4             | 30        | PASS 30/30 avd=0           | PASS 30/30 avd=0          
+hevc-sao1.mp4                      | 30        | PASS 30/30 avd=0           | PASS 30/30 avd=0          
+hevc-tudepth3.mp4                  | 30        | PASS 30/30 avd=0           | PASS 30/30 avd=0          
+hevc-wpp0.mp4                      | 30        | PASS 30/30 avd=0           | PASS 30/30 avd=0          
+hevc-zeropad.h265                  | 60        | FAIL 57/60 avd=2           | PASS 60/60 avd=0          
+live-nvenc-1080.h265               | 10        | FAIL 9/10 avd=2            | PASS 10/10 avd=0          
+live2-nvenc-1080.h265              | 5         | FAIL 4/5 avd=2             | PASS 5/5 avd=0            
