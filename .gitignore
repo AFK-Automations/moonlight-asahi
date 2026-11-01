@@ -5,3 +5,4 @@ dist/
 !docs/evidence/*.log
 src/
 *.bak.*
+tests/private/
