@@ -7,7 +7,7 @@
 # Upstream sources are fetched at pinned commits; patches come from patches/.
 set -euo pipefail
 
-VERSION=0.1.0
+VERSION=0.1.1
 FFMPEG_REPO=https://github.com/Kwiboo/FFmpeg
 FFMPEG_BRANCH=v4l2-request-n8.1
 FFMPEG_COMMIT=b57fbbe50c9b2656fad86a1a7eeabfd2b2a50935

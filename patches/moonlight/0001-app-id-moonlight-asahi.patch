@@ -1,0 +1,17 @@
+diff --git a/app/main.cpp b/app/main.cpp
+index 2b701d71..5276be1a 100644
+--- a/app/main.cpp
++++ b/app/main.cpp
+@@ -926,9 +926,9 @@ int main(int argc, char *argv[])
+ #endif
+ 
+     // This is necessary to show our icon correctly on Wayland
+-    app.setDesktopFileName("com.moonlight_stream.Moonlight");
+-    qputenv("SDL_VIDEO_WAYLAND_WMCLASS", "com.moonlight_stream.Moonlight");
+-    qputenv("SDL_VIDEO_X11_WMCLASS", "com.moonlight_stream.Moonlight");
++    app.setDesktopFileName("moonlight-asahi");
++    qputenv("SDL_VIDEO_WAYLAND_WMCLASS", "moonlight-asahi");
++    qputenv("SDL_VIDEO_X11_WMCLASS", "moonlight-asahi");
+ 
+     // Register our C++ types for QML
+     qmlRegisterType<ComputerModel>("ComputerModel", 1, 0, "ComputerModel");

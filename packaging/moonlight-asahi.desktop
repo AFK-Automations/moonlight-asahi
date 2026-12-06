@@ -4,6 +4,7 @@ Comment=Moonlight game streaming with Apple hardware video decode (AVD)
 Exec=moonlight-asahi
 Icon=moonlight-asahi
 Terminal=false
+StartupWMClass=moonlight-asahi
 Type=Application
 Categories=Qt;Game;Network;RemoteAccess;
 Keywords=nvidia;gamestream;stream;sunshine;apollo;remote play;asahi;
