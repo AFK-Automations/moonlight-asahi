@@ -1,11 +1,11 @@
 # moonlight-asahi
 
-[Moonlight](https://github.com/moonlight-stream/moonlight-qt) game streaming client for Apple Silicon Macs running **Ubuntu Asahi**, built to use the Mac's **hardware video decoder (Apple AVD)**.
+[Moonlight](https://github.com/moonlight-stream/moonlight-qt) game streaming client for Apple Silicon Macs (M1/M2) running **Asahi Linux** (Ubuntu Asahi; Fedora Asahi Remix via Flatpak), built to use the Mac's **hardware video decoder (Apple AVD)**.
 
 Stock Moonlight 6.2.0 reaches the AVD decoder on Asahi, but its bundled FFmpeg sends requests the `avd` driver can't decode. The kernel logs `avd: H0 error` / `Frame processing timed out!`, and Moonlight falls back to software decode or shows a black screen.
 This project builds Moonlight 6.2.0 against a patched FFmpeg 8.1 (V4L2 request API) that decodes H.264 and HEVC on the AVD, including live NVENC streams up to 4K at 120 fps.
 
-Status: **v0.1.0: verified on one machine against one host** (tables below).
+Status: **v0.1.1: the .deb is verified on one machine against one host** (tables below). The Flatpak is new and not yet verified.
 
 ## Verified on
 
@@ -47,7 +47,7 @@ Run it yourself with `tests/decode-test.sh --referee tests/clips/*.mp4 tests/cli
 - **AV1:** the AVD has no AV1 decoder. Moonlight falls back to software (dav1d) if the host only offers AV1. Pick H.264 or HEVC.
 - **VP9:** built in but untested (Moonlight doesn't use it).
 - **One Moonlight at a time:** close stock Moonlight before starting moonlight-asahi (they share settings and pairing).
-- **Fedora Asahi Remix:** not packaged yet (planned for v2).
+- **Fedora Asahi Remix:** use the Flatpak (below). Not yet verified end to end.
 
 ## Install
 
@@ -68,6 +68,36 @@ To check that hardware decode is in use, start a stream from a terminal (`moonli
 ```
 Using V4L2 media driver avd (7.2.12) for S265
 ```
+
+## Requirement: the AVD firmware
+
+The `avd` kernel driver needs the free AVD firmware from [AsahiLinux/avd-fw](https://github.com/AsahiLinux/avd-fw) in `/lib/firmware/apple/avd-fw-v*-t*.bin`.
+Without it the driver logs `Direct firmware load for apple/avd-fw-...bin failed` and there is no `/dev/video` device named `avd`.
+
+By default avd-fw is built with `-Dvideo-codecs=all_free` (VP9 and AV1 only), and distributions ship it that way because H.264 and HEVC are patent-encumbered.
+Moonlight streams H.264 or HEVC, so for **personal use** build the firmware with `-Dvideo-codecs=all`, after checking that this is allowed where you live.
+On Fedora Asahi Remix the simplest way is to rebuild the Asahi package source ([forge.fedoraproject.org/asahi/avd-fw](https://forge.fedoraproject.org/asahi/avd-fw)) with that one option changed, and to exclude `avd-fw` from updates so the VP9-only build does not replace it.
+
+Check that it works:
+
+```sh
+grep -H . /sys/class/video4linux/*/name          # one of them should say avd
+v4l2-ctl -d /dev/videoN --list-formats-out         # should list S264 and S265
+```
+
+## Flatpak (Fedora Asahi Remix and other distributions)
+
+`flatpak/io.github.AFK_Automations.MoonlightAsahi.yml` builds the same Moonlight + patched FFmpeg as a Flatpak on an aarch64 Asahi machine, as a normal user:
+
+```sh
+flatpak install --user flathub org.flatpak.Builder org.kde.Platform//6.11 org.kde.Sdk//6.11
+flatpak run org.flatpak.Builder --user --install --force-clean build-dir \
+    flatpak/io.github.AFK_Automations.MoonlightAsahi.yml
+flatpak run io.github.AFK_Automations.MoonlightAsahi
+```
+
+It has its own app id, so it does not clash with the official Moonlight Flatpak, and its own settings and pairing.
+Sandbox: network, Wayland/X11, audio and **all devices**. The AVD is `/dev/videoN` + `/dev/mediaN`, and Flatpak has no narrower device permission than `all`, which also exposes cameras, raw USB and input devices to this app. No home folder or host file access.
 
 ## Build from source
 
